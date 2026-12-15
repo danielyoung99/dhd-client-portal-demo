@@ -68,7 +68,31 @@
   "stages": [
     {
       "id": "s1",
-      "title": "Understand",
+      "title": "Align",
+      "status": {
+        "label": "Done",
+        "tone": "done",
+        "color": "#008844"
+      },
+      "start": null,
+      "due": null,
+      "done": "2026-07-10",
+      "explanation": "We agree what success looks like, who’s involved and how we’ll work together, so everyone starts in the same place.",
+      "deliverables": [
+        "Kick-off meeting",
+        "Project plan",
+        "Shared goals"
+      ],
+      "video": null,
+      "presenter": {
+        "name": "Steven Legge",
+        "role": "Managing Director"
+      },
+      "steps": []
+    },
+    {
+      "id": "s2",
+      "title": "Discovery",
       "status": {
         "label": "Done",
         "tone": "done",
@@ -91,8 +115,8 @@
       "steps": []
     },
     {
-      "id": "s2",
-      "title": "Creation",
+      "id": "s3",
+      "title": "Define",
       "status": {
         "label": "Done",
         "tone": "done",
@@ -100,29 +124,50 @@
       },
       "start": null,
       "due": null,
-      "done": "2026-08-18",
-      "explanation": "We turn what we learned into ideas you can see. The team explores a few creative routes for your brand, then we refine the strongest together until it feels like you.",
+      "done": "2026-09-01",
+      "explanation": "We turn what we learned into a clear strategy: who you’re for, what you stand for and the big idea the brand is built on.",
       "deliverables": [
-        "Creative routes",
-        "Refined brand direction",
-        "Presentation of the work"
+        "Brand strategy",
+        "Positioning",
+        "Tone of voice principles"
       ],
       "video": null,
       "presenter": null,
       "steps": []
     },
     {
-      "id": "s3",
-      "title": "Document",
+      "id": "s4",
+      "title": "Design",
       "status": {
         "label": "In progress",
         "tone": "progress",
         "color": "#BB77FF"
       },
       "start": null,
-      "due": "2026-12-23",
+      "due": "2027-01-15",
       "done": null,
-      "explanation": "We bring everything together in one place, so your brand works the same way wherever it shows up. Your team and partners get clear guidance on how to use it.",
+      "explanation": "We bring the strategy to life. The team explores creative routes for your brand, then we refine the strongest together until it feels like you.",
+      "deliverables": [
+        "Logo and identity",
+        "Colour and typography",
+        "Brand in use"
+      ],
+      "video": null,
+      "presenter": null,
+      "steps": []
+    },
+    {
+      "id": "s5",
+      "title": "Deliver",
+      "status": {
+        "label": "Not started",
+        "tone": "upcoming",
+        "color": "#8e8e93"
+      },
+      "start": null,
+      "due": null,
+      "done": null,
+      "explanation": "We bring everything together in one place, so your brand works the same way wherever it shows up. Your team and partners get the files and guidance to use it.",
       "deliverables": [
         "Brand guidelines",
         "Final logo and asset files",
@@ -133,8 +178,8 @@
       "steps": []
     },
     {
-      "id": "s4",
-      "title": "Direction",
+      "id": "s6",
+      "title": "Improve",
       "status": {
         "label": "Not started",
         "tone": "upcoming",
@@ -143,11 +188,11 @@
       "start": null,
       "due": null,
       "done": null,
-      "explanation": "We plan how your brand rolls out, from the first places it appears to what comes next. You get a clear set of priorities and the support to put them in motion.",
+      "explanation": "Once your brand is out in the world, we check in on how it’s working and help it grow, from new touchpoints to fine-tuning what’s already there.",
       "deliverables": [
-        "Roll-out plan",
-        "Priority touchpoints",
-        "Next steps"
+        "Launch review",
+        "Recommendations",
+        "Ongoing support"
       ],
       "video": null,
       "presenter": null,
@@ -164,7 +209,7 @@
       "id": "insights",
       "title": "Insights workshop summary",
       "description": "A write-up of what we heard in the workshop. Nothing to do here, it’s for your records.",
-      "phaseId": "s1",
+      "phaseId": "s2",
       "dueDate": null,
       "ask": "info",
       "approverId": null,
@@ -191,13 +236,13 @@
       "id": "strategy",
       "title": "Brand strategy document",
       "description": "Positioning, audience and the big idea we’ll build the identity around.",
-      "phaseId": "s1",
-      "dueDate": "2026-08-01",
+      "phaseId": "s3",
+      "dueDate": "2026-08-28",
       "ask": "approval",
       "approverId": "sam",
-      "createdAt": "2026-07-30T10:24:00.000Z",
+      "createdAt": "2026-08-25T10:24:00.000Z",
       "status": "approved",
-      "decidedAt": "2026-08-03T10:24:00.000Z",
+      "decidedAt": "2026-08-31T10:24:00.000Z",
       "decidedBy": "Sam Patel",
       "versions": [
         {
@@ -205,7 +250,7 @@
           "number": 1,
           "kind": "link",
           "note": "",
-          "createdAt": "2026-07-30T10:24:00.000Z",
+          "createdAt": "2026-08-25T10:24:00.000Z",
           "url": "https://www.figma.com/",
           "filename": null,
           "mime": null,
@@ -221,7 +266,7 @@
           "decision": "approved",
           "comment": "Love the direction. This feels like us.",
           "name": "Sam Patel",
-          "createdAt": "2026-08-03T10:24:00.000Z",
+          "createdAt": "2026-08-31T10:24:00.000Z",
           "attachments": []
         }
       ]
@@ -230,13 +275,13 @@
       "id": "routes",
       "title": "Logo routes",
       "description": "Three logo directions. We refined the one you chose.",
-      "phaseId": "s2",
-      "dueDate": "2026-08-14",
+      "phaseId": "s4",
+      "dueDate": "2026-11-20",
       "ask": "approval",
       "approverId": "sam",
-      "createdAt": "2026-08-10T10:24:00.000Z",
+      "createdAt": "2026-11-10T10:24:00.000Z",
       "status": "approved",
-      "decidedAt": "2026-08-15T15:02:00.000Z",
+      "decidedAt": "2026-11-21T15:02:00.000Z",
       "decidedBy": "Sam Patel",
       "versions": [
         {
@@ -244,7 +289,7 @@
           "number": 1,
           "kind": "link",
           "note": "",
-          "createdAt": "2026-08-10T10:24:00.000Z",
+          "createdAt": "2026-11-10T10:24:00.000Z",
           "url": "https://www.figma.com/",
           "filename": null,
           "mime": null,
@@ -255,7 +300,7 @@
           "number": 2,
           "kind": "link",
           "note": "Updated following your notes.",
-          "createdAt": "2026-08-13T10:24:00.000Z",
+          "createdAt": "2026-11-18T10:24:00.000Z",
           "url": "https://www.figma.com/",
           "filename": null,
           "mime": null,
@@ -271,7 +316,7 @@
           "decision": "changes",
           "comment": "Route two, but could the mark feel a little warmer?",
           "name": "Jo Kerr",
-          "createdAt": "2026-08-11T16:40:00.000Z",
+          "createdAt": "2026-11-12T16:40:00.000Z",
           "attachments": []
         },
         {
@@ -282,16 +327,16 @@
           "decision": "approved",
           "comment": "That’s the one.",
           "name": "Sam Patel",
-          "createdAt": "2026-08-15T15:02:00.000Z",
+          "createdAt": "2026-11-21T15:02:00.000Z",
           "attachments": []
         }
       ]
     },
     {
       "id": "guidelines",
-      "title": "Brand guidelines",
-      "description": "How to use your new brand: logo, colour, type, photography and tone of voice.",
-      "phaseId": "s3",
+      "title": "Brand identity concept",
+      "description": "The full identity together for the first time: logo, colour, type and how it all works across your cafés.",
+      "phaseId": "s4",
       "dueDate": "2026-12-19",
       "ask": "approval",
       "approverId": "sam",
@@ -318,7 +363,7 @@
       "id": "colour",
       "title": "Colour and type in use",
       "description": "The palette and typography shown across menus, cups and signage. We’d love your reactions.",
-      "phaseId": "s3",
+      "phaseId": "s4",
       "dueDate": "2026-12-23",
       "ask": "feedback",
       "approverId": "jo",
@@ -345,7 +390,7 @@
       "id": "photos",
       "title": "Photography from your shoots",
       "description": "Could you send us any recent photography of the cafés, team and product? Rough phone photos are fine, we just want to see what exists.",
-      "phaseId": "s3",
+      "phaseId": "s4",
       "dueDate": "2026-12-17",
       "ask": "input",
       "approverId": "jo",
