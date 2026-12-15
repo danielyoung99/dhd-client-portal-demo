@@ -1,16 +1,17 @@
 import {
   $, h, api, upload, toast, icon, gradBars, thumb, renderPreview, renderGantt, renderTimelineList,
   statusPill, duePill, statusText, ASK, avatar, fmtDay, fmtDayLong, fmtStamp, relDays, daysUntil, versionKind, fmtSize,
-  activityEntries, RESPONSE_VERB, RESPONSE_SHORT, fileLinks, trapFocus, cuPill, stageDates, initials,
+  activityEntries, RESPONSE_VERB, RESPONSE_SHORT, fileLinks, trapFocus, cuPill, stageDates, initials, parseDay, todayStr,
 } from './common.js';
 
 const slug = location.pathname.split('/')[2];
 const base = `/p/${slug}`;
 const app = $('#app');
 const NAME_KEY = 'dhd-portal-name';
-const VIEW_KEY = 'dhd-portal-timeline-view';
+const VIEW_KEY = 'dhd-portal-stage-view';
 
 let state = null;
+let setView = null;
 let filter = 'all';
 
 async function load() {
@@ -160,7 +161,7 @@ function renderApp() {
       h('p', { class: 'dash-prog__text' }, h('strong', {}, progressWords),
         h('span', { class: 'muted' }, ` · ${done} of ${stages.length} complete`))) : null,
     h('div', { class: 'dash-head__meta' },
-      needCount ? h('a', { class: 'pill pill--awaiting', href: '#needs-you' }, icon('hand'), needCount === 1 ? '1 thing needs you' : `${needCount} things need you`)
+      needCount ? h('a', { class: 'pill pill--awaiting', href: '#needs-you', onclick: () => setView?.('list') }, icon('hand'), needCount === 1 ? '1 thing needs you' : `${needCount} things need you`)
         : h('span', { class: 'pill pill--approved' }, icon('check'), 'You’re all up to date'),
       tracker?.onTrack ? onTrackPill(tracker.onTrack) : null,
       tracker?.timelineDoc?.url ? h('a', { class: 'pill pill--link', href: '#doc/timeline' }, icon('file'), 'Project timeline') : null,
@@ -171,11 +172,35 @@ function renderApp() {
   let firstAskMarked = false;
   const markFirst = (node, has) => { if (has && !firstAskMarked) { node.id = 'needs-you'; firstAskMarked = true; } return node; };
 
+  // Invoices sit between stages: each says only when it was, or will be, sent.
+  const invoices = state.invoices || [];
+  const invoicesAt = (where, id) => invoices.filter((v) => v[where] === id).map(invoiceRow);
   const list = h('ol', { class: 'srows', 'aria-label': 'Project stages' }, stages.map((st, i) => {
     const c = contents(st);
     const hasAsk = c.uploads.some(needsYou) || c.files.some(needsYou) || c.tasks.length || c.asks.length;
-    return markFirst(stageRow(st, i, c, { here: i === here, ask }), hasAsk);
+    return [invoicesAt('before', st.id), markFirst(stageRow(st, i, c, { here: i === here, ask }), hasAsk), invoicesAt('after', st.id)];
   }));
+
+  // List or timeline: the timeline only appears once the stages have dates.
+  const spans = stageSpans(stages);
+  const hasDates = spans.some(Boolean);
+  const viewHost = h('div', { class: 'dash-view' });
+  const seg = hasDates ? h('div', { class: 'segmented dash-seg', role: 'group', 'aria-label': 'Show the stages as' },
+    [['list', 'List'], ['timeline', 'Timeline']].map(([v, l]) => h('button', { type: 'button', dataset: { v }, onclick: () => setView(v) }, l))) : null;
+  const pick = (st) => {
+    setView('list');
+    if (st.status?.tone === 'done') openDone.add(st.id);
+    const row = document.getElementById(`st-${st.id}`)?.closest('.srow');
+    if (row?.tagName === 'DETAILS') row.open = true;
+    row?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  setView = (v) => {
+    if (!hasDates) v = 'list';
+    localStorage.setItem(VIEW_KEY, v);
+    seg?.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+    viewHost.replaceChildren(v === 'timeline' ? stageGantt(stages, spans, here, pick, invoices) : list);
+  };
+  setView(localStorage.getItem(VIEW_KEY) === 'timeline' ? 'timeline' : 'list');
   const other = contents(null);
   const otherHas = other.files.length || other.uploads.length || other.asks.length || other.record.length;
   const otherRow = otherHas ? markFirst(stageRow({ id: 'other', title: stages.length ? 'Other files and requests' : 'Files and requests', explanation: stages.length ? 'Shared with you outside a particular stage.' : '', deliverables: [], status: null }, -1, other, { ask }),
@@ -190,7 +215,7 @@ function renderApp() {
 
   const main = h('main', { class: 'adm-main dash', id: 'main', tabindex: '-1' },
     portal.intro ? h('p', { class: 'dash-intro' }, portal.intro) : null,
-    stages.length ? list : null,
+    stages.length ? [seg, viewHost] : null,
     otherRow ? h('div', { class: 'srows' }, otherRow) : null,
     !stages.length && !otherRow ? h('div', { class: 'empty' }, h('p', { class: 'muted' }, 'Your project plan will appear here soon.')) : null,
     teamSec);
@@ -316,6 +341,123 @@ function onTrackPill(v) {
 
 /** Who has a tracker row, in plain words. */
 const ownerText = (t, client) => (t.side === 'client' ? client : t.owner ? `DHD (${t.owner})` : 'DHD');
+
+// ───────────────────────── Timeline view: the stages laid out week by week ─────────────────────────
+const addDays = (s, n) => new Date(parseDay(s) + n * DAY_MS).toISOString().slice(0, 10);
+const DAY_MS = 86400000;
+
+/**
+ * Each stage's start and end. ClickUp often only has a due or done date, so a stage
+ * without a start begins the day after the one before it ends.
+ */
+function stageSpans(stages) {
+  let prev = null;
+  return stages.map((st) => {
+    const end = st.due || st.done || null;
+    let start = st.start || (prev ? addDays(prev, 1) : null) || (end ? addDays(end, -13) : null);
+    if (end && start && start > end) start = end;
+    if (end) prev = end;
+    return start && end ? { start, end } : null;
+  });
+}
+
+/** The dates in a stage the client should see on the chart: sign-offs, feedback and uploads. */
+function stageMarks(st) {
+  return state.items.filter((it) => it.phaseId === st.id && it.ask !== 'info').map((it) => {
+    const doneAt = ['approved', 'received', 'changes'].includes(it.status) ? it.decidedAt?.slice(0, 10) : null;
+    const date = doneAt || it.dueDate;
+    if (!date) return null;
+    const word = { approval: doneAt ? 'signed off' : 'sign-off due', feedback: doneAt ? 'feedback in' : 'feedback due', input: doneAt ? 'received' : 'due from you' }[it.ask];
+    return { date, it, done: !!doneAt, label: `${it.title} ${word}` };
+  }).filter(Boolean).sort((a, b) => a.date.localeCompare(b.date));
+}
+
+function stageGantt(stages, spans, here, onPick, invoices = []) {
+  const today = todayStr();
+  const dated = spans.filter(Boolean);
+  const marks = stages.map(stageMarks);
+  const all = [...dated.flatMap((s) => [s.start, s.end]), ...marks.flat().map((m) => m.date), ...invoices.map((v) => v.date), today].sort();
+  // Start on the Monday of the first week, end on the Sunday of the last.
+  const first = parseDay(all[0]), last = parseDay(all.at(-1));
+  const min = first - ((new Date(first).getUTCDay() + 6) % 7) * DAY_MS;
+  const weeks = Math.ceil((last - min) / DAY_MS / 7) + 1;
+  // Fit as much of the project as the page allows; narrower weeks get shorter labels.
+  const narrow = innerWidth <= 700;
+  const avail = Math.min(innerWidth - 2 * Math.min(96, Math.max(20, innerWidth * 0.05)), 1040) - (narrow ? 128 : 210) - 2;
+  const WEEK_W = Math.max(narrow ? 64 : 54, Math.min(92, Math.floor(avail / weeks)));
+  const compact = WEEK_W < 80;
+  const x = (s) => ((parseDay(s) - min) / DAY_MS) * (WEEK_W / 7);
+  const wd = (s, n) => new Date(min + (s * 7 + n) * DAY_MS);
+  const short = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+
+  const head = h('div', { class: 'sg__row sg__row--head' },
+    h('div', { class: 'sg__label label' }, 'Stage'),
+    h('div', { class: 'sg__weeks', style: { width: `${weeks * WEEK_W}px` } }, Array.from({ length: weeks }, (_, i) => {
+      const mon = wd(i, 0), fri = wd(i, 4);
+      const range = mon.getUTCMonth() === fri.getUTCMonth() ? `${mon.getUTCDate()}–${short(fri)}` : `${short(mon)}–${short(fri)}`;
+      return h('div', { class: 'sg__week' }, h('span', {}, compact ? `Wk ${i + 1}` : `Week ${i + 1}`), h('span', {}, compact ? short(mon) : range));
+    })));
+
+  const rows = stages.map((st, i) => {
+    const sp = spans[i];
+    const s = stageStatus(st);
+    const tone = st.status.tone === 'done' ? 'done' : s.cls;
+    const bar = sp ? h('button', { type: 'button', class: `sg__bar sg__bar--${tone}${i === here ? ' is-current' : ''}`,
+      style: { left: `${x(sp.start)}px`, width: `${Math.max(x(sp.end) - x(sp.start) + WEEK_W / 7, 18)}px` },
+      onclick: () => onPick(st), 'aria-label': `${st.title}: ${fmtDay(sp.start)} to ${fmtDay(sp.end)}, ${s.text}. Show this stage.` },
+      h('span', { class: 'sg__bar-title', 'aria-hidden': 'true' }, st.title),
+      h('span', { class: 'sg__bar-dates', 'aria-hidden': 'true' }, `${short(new Date(parseDay(sp.start)))} – ${short(new Date(parseDay(sp.end)))}`)) : null;
+    const ms = marks[i].map((m) => h('a', { class: `sg__mark${m.done ? ' is-done' : ''}`, href: `#item/${m.it.id}`, style: { left: `${x(m.date) + WEEK_W / 14}px` } },
+      h('span', { class: `sg__dot sg__dot--${m.it.ask}`, 'aria-hidden': 'true' }),
+      h('span', {}, m.label, h('span', { class: 'sg__mark-date' }, ` · ${fmtDay(m.date, { day: 'numeric', month: 'short' })}`))));
+    return h('div', { class: `sg__row${i === here ? ' is-current' : ''}` },
+      h('div', { class: 'sg__label' },
+        h('span', { class: `srow__n${st.status.tone === 'done' ? ' is-done' : ''}`, 'aria-hidden': 'true' }, String(i + 1)),
+        h('span', {}, h('strong', {}, st.title), h('span', { class: 'sg__status' }, s.text))),
+      h('div', { class: 'sg__track', style: { width: `${weeks * WEEK_W}px` } },
+        bar || h('span', { class: 'sg__nodates muted small', style: { left: '12px' } }, 'Dates to be confirmed'),
+        ms.length ? h('div', { class: 'sg__marks' }, ms) : null));
+  });
+
+  if (invoices.length) {
+    rows.push(h('div', { class: 'sg__row sg__row--inv' },
+      h('div', { class: 'sg__label' }, h('span', { class: 'srow__n sg__inv-n', 'aria-hidden': 'true' }, icon('file')), h('span', {}, h('strong', {}, 'Invoices'))),
+      h('div', { class: 'sg__track', style: { width: `${weeks * WEEK_W}px` } },
+        h('div', { class: 'sg__marks' }, invoices.map((v) => {
+          const sent = v.date <= today;
+          return h('span', { class: `sg__mark${sent ? ' is-done' : ''}`, style: { left: `${x(v.date) + WEEK_W / 14}px` } },
+            h('span', { class: 'sg__dot sg__dot--invoice', 'aria-hidden': 'true' }),
+            h('span', {}, v.label || 'Invoice', h('span', { class: 'sg__mark-date' }, ` · ${sent ? 'sent' : 'to be sent'} ${fmtDay(v.date, { day: 'numeric', month: 'short' })}`)));
+        })))));
+  }
+  const todayLine = h('div', { class: 'sg__today', style: { left: `${x(today) + WEEK_W / 14}px` }, 'aria-hidden': 'true' }, h('span', {}, 'Today'));
+  const scroller = h('div', { class: 'sg__scroll', tabindex: '0', role: 'region', 'aria-label': 'Project timeline, scrolls sideways' },
+    h('div', { class: 'sg__inner' }, head, rows, h('div', { class: 'sg__today-wrap' }, todayLine)));
+  // Open at the start of the project, unless that would leave today out of view.
+  requestAnimationFrame(() => { scroller.scrollLeft = Math.max(0, x(today) - (scroller.clientWidth - (narrow ? 128 : 210)) * 0.85); });
+
+  const key = h('ul', { class: 'sg__key', 'aria-label': 'Key' },
+    h('li', {}, h('i', { class: 'sg__sw sg__bar--done' }), 'Completed'),
+    h('li', {}, h('i', { class: 'sg__sw sg__bar--progress' }), 'In progress'),
+    h('li', {}, h('i', { class: 'sg__sw sg__bar--upcoming' }), 'Not started'),
+    h('li', {}, h('i', { class: 'sg__dot sg__dot--approval' }), 'Sign-off due'),
+    h('li', {}, h('i', { class: 'sg__dot sg__dot--approval is-done-key' }), 'Signed off'),
+    h('li', {}, h('i', { class: 'sg__dot sg__dot--input' }), 'Something from you'),
+    invoices.length ? h('li', {}, h('i', { class: 'sg__dot sg__dot--invoice' }), 'Invoice') : null,
+    h('li', {}, h('i', { class: 'sg__key-today' }), 'Today'));
+  const wrap = h('div', { class: 'sg' }, scroller, key);
+  wrap.style.setProperty('--wk', `${WEEK_W}px`);
+  return wrap;
+}
+
+/** An invoice between stages: just when it was, or will be, sent. */
+function invoiceRow(v) {
+  const sent = v.date <= todayStr();
+  return h('li', { class: `srow-li sinv${sent ? ' is-sent' : ''}` },
+    h('span', { class: 'sinv__mark', 'aria-hidden': 'true' }, icon('file')),
+    h('span', { class: 'sinv__title' }, v.label || 'Invoice'),
+    h('span', { class: 'sinv__date' }, sent ? `Sent ${fmtDay(v.date)}` : `To be sent ${fmtDay(v.date)}`));
+}
 
 
 /** A document shown full-size inside the portal, e.g. the tracker's latest timeline PDF. */

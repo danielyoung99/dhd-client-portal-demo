@@ -816,3 +816,69 @@ summary.srow__head:focus-visible { outline: 3px solid var(--violet); outline-off
   .srec time { grid-column: 2; }
   .sreqs, .sfiles { grid-template-columns: 1fr; }
 }
+
+/* ───────── List / Timeline switch ───────── */
+.dash-seg { margin: 0 0 18px; border-radius: 0; }
+.dash-seg button { border-radius: 0; min-height: 40px; padding: 8px 18px; }
+
+/* Invoices between stages: one quiet line with the date */
+.sinv { display: grid; grid-template-columns: 44px 1fr auto; gap: 18px; align-items: center; padding: 14px 0; }
+.sinv__mark { width: 44px; height: 28px; display: grid; place-items: center; border: 1.5px dashed var(--line-strong); color: var(--muted); }
+.sinv__mark svg { width: 16px; height: 16px; }
+.sinv.is-sent .sinv__mark { border-style: solid; border-color: #1E6B3A; color: #1E6B3A; }
+.sinv__title { font-family: var(--f-mono); text-transform: uppercase; font-size: .85rem; letter-spacing: .02em; }
+.sinv__date { color: var(--muted); font-size: .9rem; }
+.sinv.is-sent .sinv__date { color: #14532B; }
+@media (max-width: 700px) { .sinv { grid-template-columns: 36px 1fr; gap: 12px; } .sinv__mark { width: 36px; } .sinv__date { grid-column: 2; } }
+
+/* ───────── Stage timeline (Gantt) ───────── */
+.sg { border: 1px solid var(--line); background: var(--white); }
+.sg__scroll { overflow-x: auto; scrollbar-width: thin; }
+.sg__scroll:focus-visible { outline: 3px solid var(--violet); outline-offset: -3px; }
+.sg__inner { position: relative; width: max-content; min-width: 100%; }
+.sg__row { display: flex; border-bottom: 1px solid var(--line); }
+.sg__row:last-child { border-bottom: 0; }
+.sg__label { position: sticky; left: 0; z-index: 3; flex: none; width: 210px; display: flex; gap: 12px; align-items: flex-start; padding: 16px 14px; background: var(--white); border-right: 1px solid var(--line); }
+.sg__label strong { display: block; font-family: var(--f-head); font-weight: 500; font-size: 1.05rem; line-height: 1.2; }
+.sg__label .srow__n { width: 30px; height: 30px; font-size: .8rem; flex: none; }
+.sg__label .srow__n svg { width: 15px; height: 15px; }
+.sg__row.is-current .sg__label .srow__n { background: var(--violet); border-color: var(--violet); }
+.sg__status { display: block; font-family: var(--f-mono); text-transform: uppercase; font-size: .68rem; color: var(--muted); margin-top: 4px; }
+.sg__row--head { background: var(--paper); }
+.sg__row--head .sg__label { background: var(--paper); align-items: center; padding-block: 10px; }
+.sg__weeks { display: flex; flex: none; }
+.sg__week { width: var(--wk); flex: none; padding: 10px 8px; border-left: 1px solid var(--line); font-family: var(--f-mono); text-transform: uppercase; font-size: .62rem; line-height: 1.35; display: grid; }
+.sg__week span:last-child { color: var(--muted); }
+.sg__track { position: relative; flex: none; min-height: 64px; padding: 14px 0 12px;
+  background-image: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px var(--wk)); }
+.sg__bar { position: absolute; top: 14px; height: 36px; display: flex; flex-direction: column; justify-content: center; padding: 0 10px; border: 0; text-align: left; cursor: pointer; white-space: nowrap; overflow: visible; font: inherit; color: var(--ink); border-left: 3px solid transparent; }
+.sg__bar:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.sg__bar:focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
+.sg__bar-title { font-weight: 500; font-size: .85rem; line-height: 1.2; }
+.sg__bar-dates { font-family: var(--f-mono); font-size: .62rem; text-transform: uppercase; color: var(--muted); }
+.sg__bar--done { background: #DCEFE2; border-left-color: #1E6B3A; }
+.sg__bar--progress { background: #FFD27A; border-left-color: #B7791F; }
+.sg__bar--progress .sg__bar-dates { color: #4A3A12; }
+.sg__bar--upcoming { background: var(--stone); border: 1.5px dashed var(--line-strong); }
+.sg__bar--blocked { background: var(--tint-pink); border-left-color: var(--error); }
+.sg__bar--you { background: var(--tint-violet); border-left-color: var(--violet); }
+.sg__nodates { position: absolute; top: 24px; }
+.sg__marks { position: relative; margin-top: 44px; display: grid; gap: 6px; }
+.sg__mark { position: relative; display: inline-flex; align-items: center; gap: 8px; width: max-content; font-size: .8rem; color: var(--ink); text-decoration: none; white-space: nowrap; transform: translateX(-7px); }
+.sg__row--inv .sg__marks { margin-top: 6px; }
+a.sg__mark:hover span:last-child { text-decoration: underline; }
+.sg__mark-date { color: var(--muted); }
+.sg__dot { width: 12px; height: 12px; flex: none; display: inline-block; border: 1.5px solid var(--ink); background: var(--white); }
+.sg__dot--approval, .sg__dot--feedback { transform: rotate(45deg); width: 11px; height: 11px; }
+.sg__dot--input { border-radius: 50%; }
+.sg__dot--invoice { border-style: dashed; }
+.sg__mark.is-done .sg__dot, .sg__dot.is-done-key { background: #1E6B3A; border-color: #1E6B3A; border-style: solid; }
+.sg__today-wrap { position: absolute; inset: 0 0 0 210px; pointer-events: none; z-index: 2; }
+.sg__today { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--violet); }
+.sg__today span { position: absolute; bottom: 4px; left: 4px; background: var(--violet); color: var(--ink); font-family: var(--f-mono); font-size: .6rem; text-transform: uppercase; padding: 2px 5px; }
+.sg__key { list-style: none; margin: 0; padding: 12px 14px; display: flex; flex-wrap: wrap; gap: 10px 20px; border-top: 1px solid var(--line); background: var(--paper); font-size: .82rem; }
+.sg__key li { display: inline-flex; align-items: center; gap: 8px; }
+.sg__sw { display: inline-block; width: 22px; height: 12px; border-left-width: 3px; border-left-style: solid; }
+.sg__sw.sg__bar--upcoming { border: 1.5px dashed var(--line-strong); }
+.sg__key-today { display: inline-block; width: 2px; height: 14px; background: var(--violet); }
+@media (max-width: 700px) { .sg__label { width: 128px; padding: 12px 10px; gap: 8px; } .sg__label .srow__n { display: none; } .sg__today-wrap { left: 128px; } }
