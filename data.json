@@ -3,57 +3,358 @@
   "serverTime": "2026-12-15T14:52:14.216Z",
   "preview": false,
   "portal": {
-    "id": "demo", "client": "Northwind Coffee", "project": "Brand refresh", "palette": "warm",
+    "id": "demo",
+    "client": "Northwind Coffee",
+    "project": "Brand refresh",
+    "palette": "warm",
     "intro": "This is your project space. You’ll find what we need from you, what we’ve shared, and where we are in the plan. Take your time, and leave as much or as little feedback as you like.",
-    "contactName": "Dan Young", "contactEmail": ""
+    "contactName": "Daniel Young",
+    "contactEmail": ""
   },
   "team": [
-    { "id": "sam", "side": "client", "name": "Sam Patel", "role": "Founder", "email": "", "phone": "", "approver": true, "photoUrl": null },
-    { "id": "jo", "side": "client", "name": "Jo Kerr", "role": "Marketing manager", "email": "", "phone": "", "approver": false, "photoUrl": null },
-    { "id": "dan", "side": "dhd", "name": "Dan Young", "role": "Creative director", "email": "", "phone": "", "approver": false, "photoUrl": null },
-    { "id": "olivia", "side": "dhd", "name": "Olivia Reid", "role": "Project lead", "email": "", "phone": "", "approver": false, "photoUrl": null },
-    { "id": "chris", "side": "dhd", "name": "Chris Moore", "role": "Senior designer", "email": "", "phone": "", "approver": false, "photoUrl": null }
+    {
+      "id": "sam",
+      "side": "client",
+      "name": "Sam Patel",
+      "role": "Founder",
+      "email": "",
+      "phone": "",
+      "approver": true,
+      "photoUrl": null
+    },
+    {
+      "id": "jo",
+      "side": "client",
+      "name": "Jo Kerr",
+      "role": "Marketing manager",
+      "email": "",
+      "phone": "",
+      "approver": false,
+      "photoUrl": null
+    },
+    {
+      "id": "daniel",
+      "side": "dhd",
+      "name": "Daniel Young",
+      "role": "Head of Design",
+      "email": "",
+      "phone": "",
+      "approver": false,
+      "photoUrl": null
+    },
+    {
+      "id": "kezia",
+      "side": "dhd",
+      "name": "Kezia McClarty",
+      "role": "Junior Designer",
+      "email": "",
+      "phone": "",
+      "approver": false,
+      "photoUrl": null
+    },
+    {
+      "id": "steven",
+      "side": "dhd",
+      "name": "Steven Legge",
+      "role": "Managing Director",
+      "email": "",
+      "phone": "",
+      "approver": false,
+      "photoUrl": null
+    }
   ],
   "timeline": [],
   "tracker": null,
   "stages": [
-    { "id": "s1", "title": "Understand", "status": { "label": "Done", "tone": "done", "color": "#008844" }, "start": null, "due": null, "done": "2026-08-04",
+    {
+      "id": "s1",
+      "title": "Understand",
+      "status": {
+        "label": "Done",
+        "tone": "done",
+        "color": "#008844"
+      },
+      "start": null,
+      "due": null,
+      "done": "2026-08-04",
       "explanation": "We get to know you, your people and your audience. Through workshops, interviews and research we find out what makes you different, and what needs to change.",
-      "deliverables": ["Discovery workshop", "Stakeholder interviews", "Insights document"], "video": null, "presenter": { "name": "Dan Young", "role": "Strategy" }, "steps": [] },
-    { "id": "s2", "title": "Creation", "status": { "label": "Done", "tone": "done", "color": "#008844" }, "start": null, "due": null, "done": "2026-08-18",
+      "deliverables": [
+        "Discovery workshop",
+        "Stakeholder interviews",
+        "Insights document"
+      ],
+      "video": null,
+      "presenter": {
+        "name": "Daniel Young",
+        "role": "Head of Design"
+      },
+      "steps": []
+    },
+    {
+      "id": "s2",
+      "title": "Creation",
+      "status": {
+        "label": "Done",
+        "tone": "done",
+        "color": "#008844"
+      },
+      "start": null,
+      "due": null,
+      "done": "2026-08-18",
       "explanation": "We turn what we learned into ideas you can see. The team explores a few creative routes for your brand, then we refine the strongest together until it feels like you.",
-      "deliverables": ["Creative routes", "Refined brand direction", "Presentation of the work"], "video": null, "presenter": null, "steps": [] },
-    { "id": "s3", "title": "Document", "status": { "label": "In progress", "tone": "progress", "color": "#BB77FF" }, "start": null, "due": "2026-12-23", "done": null,
+      "deliverables": [
+        "Creative routes",
+        "Refined brand direction",
+        "Presentation of the work"
+      ],
+      "video": null,
+      "presenter": null,
+      "steps": []
+    },
+    {
+      "id": "s3",
+      "title": "Document",
+      "status": {
+        "label": "In progress",
+        "tone": "progress",
+        "color": "#BB77FF"
+      },
+      "start": null,
+      "due": "2026-12-23",
+      "done": null,
       "explanation": "We bring everything together in one place, so your brand works the same way wherever it shows up. Your team and partners get clear guidance on how to use it.",
-      "deliverables": ["Brand guidelines", "Final logo and asset files", "Templates"], "video": null, "presenter": null, "steps": [] },
-    { "id": "s4", "title": "Direction", "status": { "label": "Not started", "tone": "upcoming", "color": "#8e8e93" }, "start": null, "due": null, "done": null,
+      "deliverables": [
+        "Brand guidelines",
+        "Final logo and asset files",
+        "Templates"
+      ],
+      "video": null,
+      "presenter": null,
+      "steps": []
+    },
+    {
+      "id": "s4",
+      "title": "Direction",
+      "status": {
+        "label": "Not started",
+        "tone": "upcoming",
+        "color": "#8e8e93"
+      },
+      "start": null,
+      "due": null,
+      "done": null,
       "explanation": "We plan how your brand rolls out, from the first places it appears to what comes next. You get a clear set of priorities and the support to put them in motion.",
-      "deliverables": ["Roll-out plan", "Priority touchpoints", "Next steps"], "video": null, "presenter": null, "steps": [] }
+      "deliverables": [
+        "Roll-out plan",
+        "Priority touchpoints",
+        "Next steps"
+      ],
+      "video": null,
+      "presenter": null,
+      "steps": []
+    }
   ],
-  "clickup": { "ok": true, "fetchedAt": "2026-12-15T14:51:58.277Z", "tasks": [] },
+  "clickup": {
+    "ok": true,
+    "fetchedAt": "2026-12-15T14:51:58.277Z",
+    "tasks": []
+  },
   "items": [
-    { "id": "insights", "title": "Insights workshop summary", "description": "A write-up of what we heard in the workshop. Nothing to do here, it’s for your records.",
-      "phaseId": "s1", "dueDate": null, "ask": "info", "approverId": null, "createdAt": "2026-07-28T10:24:00.000Z", "status": "info", "decidedAt": null, "decidedBy": null,
-      "versions": [{ "id": "v-ins-1", "number": 1, "kind": "link", "note": "", "createdAt": "2026-07-28T10:24:00.000Z", "url": "https://www.figma.com/", "filename": null, "mime": null, "size": null }], "responses": [] },
-    { "id": "strategy", "title": "Brand strategy document", "description": "Positioning, audience and the big idea we’ll build the identity around.",
-      "phaseId": "s1", "dueDate": "2026-08-01", "ask": "approval", "approverId": "sam", "createdAt": "2026-07-30T10:24:00.000Z", "status": "approved", "decidedAt": "2026-08-03T10:24:00.000Z", "decidedBy": "Sam Patel",
-      "versions": [{ "id": "v-str-1", "number": 1, "kind": "link", "note": "", "createdAt": "2026-07-30T10:24:00.000Z", "url": "https://www.figma.com/", "filename": null, "mime": null, "size": null }],
-      "responses": [{ "id": "REF-7Q2K9", "versionId": "v-str-1", "versionNumber": 1, "author": "client", "decision": "approved", "comment": "Love the direction. This feels like us.", "name": "Sam Patel", "createdAt": "2026-08-03T10:24:00.000Z", "attachments": [] }] },
-    { "id": "routes", "title": "Logo routes", "description": "Three logo directions. We refined the one you chose.",
-      "phaseId": "s2", "dueDate": "2026-08-14", "ask": "approval", "approverId": "sam", "createdAt": "2026-08-10T10:24:00.000Z", "status": "approved", "decidedAt": "2026-08-15T15:02:00.000Z", "decidedBy": "Sam Patel",
+    {
+      "id": "insights",
+      "title": "Insights workshop summary",
+      "description": "A write-up of what we heard in the workshop. Nothing to do here, it’s for your records.",
+      "phaseId": "s1",
+      "dueDate": null,
+      "ask": "info",
+      "approverId": null,
+      "createdAt": "2026-07-28T10:24:00.000Z",
+      "status": "info",
+      "decidedAt": null,
+      "decidedBy": null,
       "versions": [
-        { "id": "v-rt-1", "number": 1, "kind": "link", "note": "", "createdAt": "2026-08-10T10:24:00.000Z", "url": "https://www.figma.com/", "filename": null, "mime": null, "size": null },
-        { "id": "v-rt-2", "number": 2, "kind": "link", "note": "Updated following your notes.", "createdAt": "2026-08-13T10:24:00.000Z", "url": "https://www.figma.com/", "filename": null, "mime": null, "size": null }],
+        {
+          "id": "v-ins-1",
+          "number": 1,
+          "kind": "link",
+          "note": "",
+          "createdAt": "2026-07-28T10:24:00.000Z",
+          "url": "https://www.figma.com/",
+          "filename": null,
+          "mime": null,
+          "size": null
+        }
+      ],
+      "responses": []
+    },
+    {
+      "id": "strategy",
+      "title": "Brand strategy document",
+      "description": "Positioning, audience and the big idea we’ll build the identity around.",
+      "phaseId": "s1",
+      "dueDate": "2026-08-01",
+      "ask": "approval",
+      "approverId": "sam",
+      "createdAt": "2026-07-30T10:24:00.000Z",
+      "status": "approved",
+      "decidedAt": "2026-08-03T10:24:00.000Z",
+      "decidedBy": "Sam Patel",
+      "versions": [
+        {
+          "id": "v-str-1",
+          "number": 1,
+          "kind": "link",
+          "note": "",
+          "createdAt": "2026-07-30T10:24:00.000Z",
+          "url": "https://www.figma.com/",
+          "filename": null,
+          "mime": null,
+          "size": null
+        }
+      ],
       "responses": [
-        { "id": "c-rt-1", "versionId": "v-rt-1", "versionNumber": 1, "author": "client", "decision": "changes", "comment": "Route two, but could the mark feel a little warmer?", "name": "Jo Kerr", "createdAt": "2026-08-11T16:40:00.000Z", "attachments": [] },
-        { "id": "REF-4M8T1", "versionId": "v-rt-2", "versionNumber": 2, "author": "client", "decision": "approved", "comment": "That’s the one.", "name": "Sam Patel", "createdAt": "2026-08-15T15:02:00.000Z", "attachments": [] }] },
-    { "id": "guidelines", "title": "Brand guidelines", "description": "How to use your new brand: logo, colour, type, photography and tone of voice.",
-      "phaseId": "s3", "dueDate": "2026-12-19", "ask": "approval", "approverId": "sam", "createdAt": "2026-12-12T09:41:52.988Z", "status": "awaiting", "decidedAt": null, "decidedBy": null,
-      "versions": [{ "id": "v-gl-1", "number": 1, "kind": "link", "note": "", "createdAt": "2026-12-12T09:41:52.988Z", "url": "https://www.figma.com/", "filename": null, "mime": null, "size": null }], "responses": [] },
-    { "id": "colour", "title": "Colour and type in use", "description": "The palette and typography shown across menus, cups and signage. We’d love your reactions.",
-      "phaseId": "s3", "dueDate": "2026-12-23", "ask": "feedback", "approverId": "jo", "createdAt": "2026-12-14T09:41:52.988Z", "status": "awaiting", "decidedAt": null, "decidedBy": null,
-      "versions": [{ "id": "v-col-1", "number": 1, "kind": "link", "note": "", "createdAt": "2026-12-14T09:41:52.988Z", "url": "https://www.figma.com/", "filename": null, "mime": null, "size": null }], "responses": [] },
-    { "id": "photos", "title": "Photography from your shoots", "description": "Could you send us any recent photography of the cafés, team and product? Rough phone photos are fine, we just want to see what exists.",
-      "phaseId": "s3", "dueDate": "2026-12-17", "ask": "input", "approverId": "jo", "createdAt": "2026-12-14T09:41:52.988Z", "status": "awaiting", "decidedAt": null, "decidedBy": null, "versions": [], "responses": [] }
+        {
+          "id": "REF-7Q2K9",
+          "versionId": "v-str-1",
+          "versionNumber": 1,
+          "author": "client",
+          "decision": "approved",
+          "comment": "Love the direction. This feels like us.",
+          "name": "Sam Patel",
+          "createdAt": "2026-08-03T10:24:00.000Z",
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "id": "routes",
+      "title": "Logo routes",
+      "description": "Three logo directions. We refined the one you chose.",
+      "phaseId": "s2",
+      "dueDate": "2026-08-14",
+      "ask": "approval",
+      "approverId": "sam",
+      "createdAt": "2026-08-10T10:24:00.000Z",
+      "status": "approved",
+      "decidedAt": "2026-08-15T15:02:00.000Z",
+      "decidedBy": "Sam Patel",
+      "versions": [
+        {
+          "id": "v-rt-1",
+          "number": 1,
+          "kind": "link",
+          "note": "",
+          "createdAt": "2026-08-10T10:24:00.000Z",
+          "url": "https://www.figma.com/",
+          "filename": null,
+          "mime": null,
+          "size": null
+        },
+        {
+          "id": "v-rt-2",
+          "number": 2,
+          "kind": "link",
+          "note": "Updated following your notes.",
+          "createdAt": "2026-08-13T10:24:00.000Z",
+          "url": "https://www.figma.com/",
+          "filename": null,
+          "mime": null,
+          "size": null
+        }
+      ],
+      "responses": [
+        {
+          "id": "c-rt-1",
+          "versionId": "v-rt-1",
+          "versionNumber": 1,
+          "author": "client",
+          "decision": "changes",
+          "comment": "Route two, but could the mark feel a little warmer?",
+          "name": "Jo Kerr",
+          "createdAt": "2026-08-11T16:40:00.000Z",
+          "attachments": []
+        },
+        {
+          "id": "REF-4M8T1",
+          "versionId": "v-rt-2",
+          "versionNumber": 2,
+          "author": "client",
+          "decision": "approved",
+          "comment": "That’s the one.",
+          "name": "Sam Patel",
+          "createdAt": "2026-08-15T15:02:00.000Z",
+          "attachments": []
+        }
+      ]
+    },
+    {
+      "id": "guidelines",
+      "title": "Brand guidelines",
+      "description": "How to use your new brand: logo, colour, type, photography and tone of voice.",
+      "phaseId": "s3",
+      "dueDate": "2026-12-19",
+      "ask": "approval",
+      "approverId": "sam",
+      "createdAt": "2026-12-12T09:41:52.988Z",
+      "status": "awaiting",
+      "decidedAt": null,
+      "decidedBy": null,
+      "versions": [
+        {
+          "id": "v-gl-1",
+          "number": 1,
+          "kind": "link",
+          "note": "",
+          "createdAt": "2026-12-12T09:41:52.988Z",
+          "url": "https://www.figma.com/",
+          "filename": null,
+          "mime": null,
+          "size": null
+        }
+      ],
+      "responses": []
+    },
+    {
+      "id": "colour",
+      "title": "Colour and type in use",
+      "description": "The palette and typography shown across menus, cups and signage. We’d love your reactions.",
+      "phaseId": "s3",
+      "dueDate": "2026-12-23",
+      "ask": "feedback",
+      "approverId": "jo",
+      "createdAt": "2026-12-14T09:41:52.988Z",
+      "status": "awaiting",
+      "decidedAt": null,
+      "decidedBy": null,
+      "versions": [
+        {
+          "id": "v-col-1",
+          "number": 1,
+          "kind": "link",
+          "note": "",
+          "createdAt": "2026-12-14T09:41:52.988Z",
+          "url": "https://www.figma.com/",
+          "filename": null,
+          "mime": null,
+          "size": null
+        }
+      ],
+      "responses": []
+    },
+    {
+      "id": "photos",
+      "title": "Photography from your shoots",
+      "description": "Could you send us any recent photography of the cafés, team and product? Rough phone photos are fine, we just want to see what exists.",
+      "phaseId": "s3",
+      "dueDate": "2026-12-17",
+      "ask": "input",
+      "approverId": "jo",
+      "createdAt": "2026-12-14T09:41:52.988Z",
+      "status": "awaiting",
+      "decidedAt": null,
+      "decidedBy": null,
+      "versions": [],
+      "responses": []
+    }
   ]
 }

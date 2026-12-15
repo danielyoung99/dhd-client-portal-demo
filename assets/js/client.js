@@ -217,7 +217,7 @@ function stageRow(st, i, c, { here, ask }) {
   ].filter(Boolean).join(' · ');
 
   const header = [
-    h('span', { class: `srow__n${isDone ? ' is-done' : ''}`, 'aria-hidden': 'true' }, i < 0 ? icon('file') : isDone ? icon('check') : String(i + 1)),
+    h('span', { class: `srow__n${isDone ? ' is-done' : ''}`, 'aria-hidden': 'true' }, i < 0 ? icon('file') : String(i + 1)),
     h('div', { class: 'srow__titles' },
       h('h2', { class: 'srow__title', id: hid }, i >= 0 ? h('span', { class: 'sr-only' }, `Stage ${i + 1}: `) : null, st.title),
       st.explanation ? h('p', { class: 'srow__desc' }, st.explanation) : null,
